@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Mí con méo chò</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    background: white;
+    font-family: Arial;
+    text-align: center;
+}
+
+/* Tiêu đề */
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 48px;
+    margin-top: 20px;
+}
+
+/* Container cây */
+.tree-container {
+    position: relative;
+    margin: 30px auto;
+    width: 600px;
+}
+
+/* Ảnh cây */
+.tree-container img {
+    width: 100%;
+    display: block;
+}
+
+/* Vùng đặt lì xì */
+#leaves {
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 400px;
+    height: 350px;
+}
+
+/* Bao lì xì */
+.lixi {
+    position: absolute;
+    width: 80px;          /* to hơn */
+    height: 110px;        /* cao hơn */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    color: white;
+    font-family: 'Dancing Script', cursive;
+    font-size: 18px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+    text-shadow: 1px 1px 3px black;
+
+    padding: 5px;         /* để chữ không sát mép */
+    word-break: break-word; /* cho phép xuống dòng */
+}
+
+
+.lixi:hover {
+    transform: scale(1.1);
+}
+
+/* Popup */
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    display: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.popup button {
+    margin-top: 15px;
+    padding: 8px 15px;
+    border: none;
+    background: red;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Happy New Year</h1>
+
+<div class="tree-container">
+    <img src="caydao.jpg" alt="Cây đào">
+    <div id="leaves"></div>
+</div>
+
+<div class="popup" id="popup">
+    <div id="popupContent"></div>
+    <button onclick="closePopup()">Đóng</button>
+</div>
+
+<script>
+
+const lixiData = [
+    { name: "Nghị", img: "lixi.png", message: "Chúc mừng năm mới Nghị, hạnh phúc vui vẻ nhe" },
+    { name: "VK", img: "lixi.png", message: "Người thầy bói tui yêu đỗ dh nhe" },
+    { name: "Vũ", img: "lixi.png", message: "Chúc bạn thành họa sĩ trẻ nhất tg" },
+    { name: "Thỉ", img: "lixi.png", message: "Kiếp sau vẫn là ae" },
+    { name: "Oàn", img: "lixi.png", message: "anh em 36 chào anh nhé" }
+];
+
+const leaves = document.getElementById("leaves");
+
+lixiData.forEach((data, i) => {
+    const div = document.createElement("div");
+    div.className = "lixi";
+    div.style.backgroundImage = "url('" + data.img + "')";
+
+    const centerX = 200;
+    const centerY = 200;
+    const radius = 130;
+
+    const angle = Math.PI + (i * Math.PI / (lixiData.length - 1));
+
+    const x = centerX + radius * Math.cos(angle);
+    const y = centerY + radius * Math.sin(angle);
+
+    div.style.left = x + "px";
+    div.style.top = y + "px";
+
+    div.innerText = data.name;
+
+    div.onclick = () => {
+        document.getElementById("popupContent").innerText = data.message;
+        document.getElementById("popup").style.display = "block";
+    };
+
+    leaves.appendChild(div);
+});
+
+function closePopup() {
+    document.getElementById("popup").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
